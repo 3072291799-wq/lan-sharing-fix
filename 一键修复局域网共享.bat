@@ -14,7 +14,8 @@ if errorlevel 1 (
 echo.
 echo   Running Fix-LAN-Sharing.ps1 ...
 echo.
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$p='%~dp0fix'"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$p='%~dp0Fix-LAN-Sharing.ps1'; $t=Join-Path $env:TEMP ('LANFix_'+[guid]::NewGuid().ToString('N')+'.ps1'); [IO.File]::WriteAllText($t,[IO.File]::ReadAllText($p,[Text.Encoding]::UTF8),(New-Object Text.UTF8Encoding $true)); try { & $t } finally { Remove-Item -LiteralPath $t -Force -ErrorAction SilentlyContinue }"
+
 echo.
 echo   Done. Press any key to close.
 pause >nul

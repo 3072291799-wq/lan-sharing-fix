@@ -14,8 +14,7 @@ if errorlevel 1 (
 echo.
 echo   Max compatibility mode: SMB1 + share all printers
 echo.
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Fix-LAN-Sharing.ps1" -MaxCompatibility -SharePrinters
-
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$p='%~dp0fix'"
 echo.
 echo   Done. Press any key to close.
 pause >nul

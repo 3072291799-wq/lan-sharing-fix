@@ -14,8 +14,7 @@ if errorlevel 1 (
 echo.
 echo   Running Fix-LAN-Sharing.ps1 ...
 echo.
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Fix-LAN-Sharing.ps1"
-
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$p='%~dp0fix'"
 echo.
 echo   Done. Press any key to close.
 pause >nul
